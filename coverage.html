@@ -55,7 +55,7 @@
 			<div id="nav">
 				<select id="files">
 				
-				<option value="file0">github.com/kristofaranyos/optional/optional.go (97.0%)</option>
+				<option value="file0">github.com/kristofaranyos/optional/optional.go (97.2%)</option>
 				
 				</select>
 			</div>
@@ -92,6 +92,14 @@ func Empty[Type any]() T[Type] <span class="cov8" title="1">{
                 isSet: false,
         }
 }</span>
+
+func Maybe[Type any](condition bool, data Type) T[Type] <span class="cov8" title="1">{
+        if !condition </span><span class="cov8" title="1">{
+                return Empty[Type]()
+        }</span>
+
+        <span class="cov8" title="1">return New(data)</span>
+}
 
 func NewPointer[Type any](data *Type) T[Type] <span class="cov8" title="1">{
         if data == nil </span><span class="cov8" title="1">{
